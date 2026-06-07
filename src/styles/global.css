@@ -11,8 +11,8 @@
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, "Cascadia Code", "Source Code Pro",
     monospace;
-  --color-link: #0f766e;
-  --color-link-dark: #5eead4;
+  --color-link: #1d4ed8;
+  --color-link-dark: #93c5fd;
 }
 
 /*
@@ -94,9 +94,9 @@ body {
  * Selection
  */
 ::selection {
-  @apply bg-teal-100;
+  @apply bg-blue-100;
 }
 
 .dark ::selection {
-  @apply bg-teal-900;
+  @apply bg-blue-900;
 }
