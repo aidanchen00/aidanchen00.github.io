@@ -10,8 +10,8 @@
     Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, "Cascadia Code", "Source Code Pro",
     monospace;
-  --color-link: #1d4ed8;
-  --color-link-dark: #93c5fd;
+  --color-link: #0f766e;
+  --color-link-dark: #5eead4;
 }
 
 /*
@@ -93,9 +93,9 @@ body {
  * Selection
  */
 ::selection {
-  @apply bg-slate-200;
+  @apply bg-teal-100;
 }
 
 .dark ::selection {
-  @apply bg-slate-700;
+  @apply bg-teal-900;
 }
