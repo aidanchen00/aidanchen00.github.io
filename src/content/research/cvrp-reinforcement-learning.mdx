@@ -25,23 +25,42 @@ attention mechanism and graph embeddings** that the SOTA approaches rely on.
 ## Approach
 
 - **Custom OpenAI Gym environment** with three state representations — a global
-  state (truck, depot, and per-customer demand/coordinates/visited status) plus
-  engineered local depot and local customer feature vectors describing the
-  neighborhood if a given action is taken.
+  state (truck capacity, depot, per-customer demand/coordinates/visited status)
+  plus engineered local depot and customer feature vectors. Each local vector
+  summarizes the capacity-feasible neighborhood reachable from a candidate
+  action: total feasible demand, reachable-customer count, and mean/max/min
+  neighbor distances, all normalized. The per-step reward is the negative
+  distance travelled, so maximizing return minimizes route length.
 - **Top-K action space.** At each step we consider only the *K* nearest
-  remaining customers plus the depot. Far customers are almost never worth
-  visiting, so this avoids the quadratic blow-up of the full action space.
-- **State-Action Network** that encodes the global state and uses separate heads
-  for depot-return and top-K customer selection, with layer normalization, tuned
-  weight initialization, and ε-decay exploration.
+  *capacity-feasible* customers plus the depot, padding with an invalid sentinel
+  when fewer than *K* remain. Far customers are almost never worth visiting, so
+  this avoids the quadratic blow-up of the full action space. Infeasible actions
+  (over-capacity moves, returning to an already-full depot) are **masked out**
+  before the policy samples.
+
+The policy is a **modular network with a shared customer head**:
+
+- a global encoder (`NetM`) compresses the broad state into a small shared
+  embedding;
+- a depot head (`NetD`) scores returning to the depot from that embedding plus
+  the depot's local features;
+- a single customer head (`NetA`), **weight-shared across all K candidates**,
+  scores each top-K customer from the embedding plus its local features.
+
+The per-action logits are concatenated and softmaxed over the `K+1` actions.
+Sharing one head across customers (rather than one head per slot) is what lets
+the same trained policy generalize to different customer counts. Everything uses
+layer normalization and Kaiming initialization for stable training.
 
 Three methods were implemented and compared:
 
 1. **Deep Q-Network** — Huber loss on the temporal-difference error, experience
-   replay to break correlation, and soft target-network updates.
-2. **REINFORCE** — directly optimizes the policy from cumulative episode reward,
-   sidestepping the exploration/exploitation balancing that hurt Q-value
-   accuracy in the DQN.
+   replay to break correlation, soft target-network updates, and ε-decay
+   exploration (0.9 → 0.05).
+2. **REINFORCE** — directly optimizes the masked action policy from cumulative
+   discounted episode reward (γ = 0.99) with **entropy regularization** to keep
+   exploration alive, sidestepping the exploration/exploitation balancing that
+   hurt Q-value accuracy in the DQN.
 3. **Pseudo Actor-Critic + Ensembling** — DQN and REINFORCE were strong on
    different validation samples, so combining them ("Pseudo Actor-Critic")
    improved results further, and inference-time ensembling of 14 independently
