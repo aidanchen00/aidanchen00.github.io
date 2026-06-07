@@ -1,0 +1,77 @@
+---
+title: "Solving the Capacitated Vehicle Routing Problem via Reinforcement Learning"
+description: "Value-based and policy-based RL solvers for CVRP that beat greedy baselines and approach an attention-based SOTA model — without attention or graph embeddings."
+tags: ["reinforcement-learning", "optimization", "pytorch", "research"]
+date: 2024-12-01
+venue: "Optym (with Julian Yarkony, Ph.D.)"
+role: "Student Researcher"
+repo: "https://github.com/aidanchen00/CVRP_RL"
+pdf: "/research/cvrp-poster.pdf"
+status: "published"
+featured: true
+---
+
+The Capacitated Vehicle Routing Problem (CVRP) is a classic NP-hard optimization
+problem: a truck must serve customers with demands while respecting a capacity
+constraint and returning to the depot to refill, all while minimizing total
+travel distance. Exact solvers don't scale and heuristics aren't reliable —
+which makes it a natural fit for reinforcement learning, where a trained policy
+generalizes to unseen instances instead of solving each one from scratch.
+
+This work, done under the mentorship of an Optym Senior Principal Research
+Scientist, explores how far you can get on CVRP using **deep RL without the
+attention mechanism and graph embeddings** that the SOTA approaches rely on.
+
+## Approach
+
+- **Custom OpenAI Gym environment** with three state representations — a global
+  state (truck, depot, and per-customer demand/coordinates/visited status) plus
+  engineered local depot and local customer feature vectors describing the
+  neighborhood if a given action is taken.
+- **Top-K action space.** At each step we consider only the *K* nearest
+  remaining customers plus the depot. Far customers are almost never worth
+  visiting, so this avoids the quadratic blow-up of the full action space.
+- **State-Action Network** that encodes the global state and uses separate heads
+  for depot-return and top-K customer selection, with layer normalization, tuned
+  weight initialization, and ε-decay exploration.
+
+Three methods were implemented and compared:
+
+1. **Deep Q-Network** — Huber loss on the temporal-difference error, experience
+   replay to break correlation, and soft target-network updates.
+2. **REINFORCE** — directly optimizes the policy from cumulative episode reward,
+   sidestepping the exploration/exploitation balancing that hurt Q-value
+   accuracy in the DQN.
+3. **Pseudo Actor-Critic + Ensembling** — DQN and REINFORCE were strong on
+   different validation samples, so combining them ("Pseudo Actor-Critic")
+   improved results further, and inference-time ensembling of 14 independently
+   trained networks gave the best performance overall.
+
+## Results
+
+Evaluated on 1,000 random instances each for 20- and 50-customer configurations,
+benchmarked against a greedy baseline and the Attention-Learn-to-Route model
+(Kool et al., ICML 2019) as a SOTA reference:
+
+| Method | VRP-20 cost | VRP-50 cost |
+| --- | --- | --- |
+| Greedy | 7.96 | 14.02 |
+| Deep-Q | 7.67 | 13.58 |
+| REINFORCE | 7.31 | 12.79 |
+| Pseudo Actor-Critic | 7.11 | 12.63 |
+| Ensemble | 6.85 | — |
+| Attention (SOTA) | 6.35 | 10.99 |
+
+The ensemble improved ~6% over REINFORCE and landed within **7.9% of the
+attention-based model on VRP-20** — without using attention or graph embeddings
+at all.
+
+## Takeaways
+
+The top-K formulation is what makes value-based RL tractable here, and the fact
+that ensembling closes so much of the gap to the attention baseline points to a
+clear next step: fold the attention mechanism and graph embeddings into these
+algorithms, and explore a true Actor-Critic and training-time ensembling to
+reduce variance.
+
+The full poster is embedded below.

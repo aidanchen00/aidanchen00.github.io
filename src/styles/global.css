@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Charter", "Bitstream Charter", "Sitka Text", "Iowan Old Style",
+    Cambria, Georgia, "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, "Cascadia Code", "Source Code Pro",
+    monospace;
+  --color-link: #1d4ed8;
+  --color-link-dark: #93c5fd;
+}
+
+/*
+ * Base styles
+ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-neutral-900 antialiased;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.55;
+  font-feature-settings: "kern", "liga", "onum";
+}
+
+.dark body {
+  @apply bg-neutral-950 text-neutral-100;
+}
+
+/* Academic link style: classic blue, underlined */
+.academic a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.academic a:hover {
+  text-decoration-thickness: 2px;
+}
+.dark .academic a {
+  color: var(--color-link-dark);
+}
+
+/* Sans-serif for headings within an academic page */
+.academic h1,
+.academic h2,
+.academic h3 {
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga", "ss01";
+}
+
+/*
+ * Prose overrides for MDX content
+ */
+.prose {
+  --tw-prose-body: theme(--color-neutral-800);
+  --tw-prose-headings: theme(--color-neutral-900);
+  --tw-prose-links: var(--color-link);
+  --tw-prose-code: theme(--color-neutral-900);
+  --tw-prose-pre-bg: theme(--color-neutral-50);
+  max-width: 65ch;
+}
+
+.dark .prose {
+  --tw-prose-body: theme(--color-neutral-300);
+  --tw-prose-headings: theme(--color-neutral-100);
+  --tw-prose-links: var(--color-link-dark);
+  --tw-prose-code: theme(--color-neutral-100);
+  --tw-prose-pre-bg: theme(--color-neutral-900);
+}
+
+.prose a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.prose code:not(pre code) {
+  @apply rounded px-1 py-0.5 text-sm;
+  background: theme(--color-neutral-100);
+}
+
+.dark .prose code:not(pre code) {
+  background: theme(--color-neutral-800);
+}
+
+/*
+ * Selection
+ */
+::selection {
+  @apply bg-slate-200;
+}
+
+.dark ::selection {
+  @apply bg-slate-700;
+}

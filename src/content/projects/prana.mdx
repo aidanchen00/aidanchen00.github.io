@@ -1,0 +1,30 @@
+---
+title: "Prana"
+description: "A voice-first, anonymous, multilingual healthcare navigator for immigrants and non-English speakers — from symptom to care path to booking. Built at LA Hacks."
+tags: ["multi-agent", "voice-ai", "healthcare", "fetch.ai"]
+date: 2026-03-20
+live: "https://devpost.com/software/prana-29zosj"
+featured: true
+status: "active"
+---
+
+In the US, the gap between urgent care and the ER can be $50 versus $5,000 — and
+if you don't speak English, the system is nearly impossible to navigate. Prana
+is a **voice-first, anonymous healthcare navigator** that closes that gap.
+Built at **LA Hacks 2026**.
+
+## Build
+
+- **Multilingual, multimodal intake** — speak, send a video clip, or message
+  over Telegram, in English, Spanish, or Mandarin. Within a minute users get an
+  urgency level (emergency → wellness), a plain-language summary, a recommended
+  care path, and a cost comparison for insured vs. uninsured patients.
+- **9 Fetch.ai uAgents** coordinating through Agentverse, with GPT-4o-mini for
+  triage and **BrowserUse + Playwright** automating real bookings end to end.
+- **Anonymous but verified** — server-side World ID validation ties each session
+  to a verified human without collecting identity.
+- **Closed loop** — voice intake → agent reasoning → browser automation →
+  Stripe payment → calendar logging.
+
+Stack: Next.js, FastAPI, SQLite, Fetch.ai uAgents, Twelve Labs, Deepgram,
+ElevenLabs, Whisper, World ID, BrowserUse, Stripe, Mapbox 3D, Telegram.

@@ -1,0 +1,420 @@
+---
+import Base from "../layouts/Base.astro";
+
+// ----- News (most recent first) -----
+const news = [
+  {
+    date: "May 2026",
+    text: "Building <strong>Spectra</strong> (scientific AI startup) — kicked off our pre-seed raise and started beta customer onboarding following a YC interview.",
+  },
+  {
+    date: "May 2026",
+    text: "Started as a <strong>Software Development Engineer Intern at Amazon</strong>, building search over the security knowledge graph (800M+ nodes, 2.7B+ edges).",
+  },
+  {
+    date: "Apr 2026",
+    text: "1st overall at Claremont Accelerathon (<a href='/projects/domus'>Domus</a>) and a 2× track winner at DiamondHacks (<a href='/projects/kaimon'>Kaimon</a>).",
+  },
+  {
+    date: "Jan 2026",
+    text: "Joined the <strong>CMU DATA Lab</strong> as an Undergraduate AI Researcher, working on <a href='/research/anomaly-detection-time-series'>root-cause anomaly detection</a>.",
+  },
+  {
+    date: "Dec 2025",
+    text: "Joined the <strong>HMC Music Information Retrieval Lab</strong>, researching <a href='/research/multi-agent-harmonization'>multi-agent harmonization</a>.",
+  },
+];
+
+// ----- Experience (reverse chronological) -----
+const experience = [
+  {
+    role: "Founder",
+    company: "Spectra",
+    blurb:
+      "Building a scientific AI startup. Pre-seed and onboarding beta customers following a YC interview.",
+  },
+  {
+    role: "Software Development Engineer Intern",
+    company: "Amazon",
+    url: "https://www.amazon.com",
+    blurb:
+      "Designed an OpenSearch-based dynamic filter search engine for Amazon's security knowledge graph (800M+ nodes, 2.7B+ edges), cutting P99 API latency 5x and large-app latency 300x, and building a fault-tolerant ETL pipeline ingesting 100M+ documents with zero-downtime deployments.",
+  },
+  {
+    role: "Undergraduate AI Researcher",
+    company: "CMU Data Analytics Techniques & Algorithms Lab",
+    blurb:
+      "Synthetic multivariate time-series generation for root-cause anomaly detection, plus a factored anomaly transformer (temporal + cross-node attention) hitting <strong>F1 0.84</strong> on clean vs. root-cause vs. descendant anomalies — toward foundation-model pretraining for anomaly localization.",
+  },
+  {
+    role: "Undergraduate AI Researcher",
+    company: "HMC Music Information Retrieval Lab",
+    blurb:
+      "A hub-and-spoke multi-agent system (Orchestrator, Harmonizer, Theory critic on GPT-4o and Claude Sonnet 4.6) that harmonizes four-part SATB hymns from a melody, with the goal of generalizing beyond Bach-specific settings.",
+  },
+  {
+    role: "Machine Learning Engineer",
+    company: "Burt (YC W26)",
+    blurb:
+      "Fine-tuned Qwen3-VL-4B with TRL/LoRA to match proprietary models (Gemini, Claude) on user-tracking and screenshot classification, then cut token usage 70% and tripled inference speed via a self-hosted vLLM deployment.",
+  },
+  {
+    role: "Software Engineer",
+    company: "OpenTest AI",
+    blurb:
+      "Built an agentic BFS/DFS web crawler (Node.js, Puppeteer, Playwright) that autonomously navigates sites and generates test artifacts — 90% faster crawls — plus an intent parser linking user queries to API endpoints for self-healing test generation.",
+  },
+  {
+    role: "Software Engineer & Team Lead",
+    company: "Code the Change",
+    blurb:
+      "Led a full-stack NLP app (FastAPI, Next.js, SQLite) for the Oregon Fish & Wildlife Department, using BERTopic and offline LLMs (Flan-T5, Llama) to summarize open-ended conservation survey responses into styled PDF reports.",
+  },
+  {
+    role: "Student Researcher",
+    company: "Optym",
+    blurb:
+      "Built RL solvers (Deep-Q, REINFORCE, Actor-Critic, ensembles) for the Capacitated Vehicle Routing Problem in PyTorch under a Senior Principal Research Scientist, landing within 8% of an attention-based SOTA without attention or graph embeddings.",
+  },
+];
+
+// ----- Projects (bibliography format) -----
+const projects = [
+  {
+    title: "Domus",
+    status: "1st overall, Claremont Accelerathon",
+    venue: "Hackathon",
+    year: "2026",
+    blurb:
+      "AI real-estate platform with a LiveKit voice agent (Gemini) that streams call transcripts into a SQLite knowledge graph and visualizes client preferences as a Three.js 3D force-directed graph.",
+    links: [
+      { label: "project", href: "/projects/domus" },
+      { label: "github", href: "https://github.com/aidanchen00/domus", external: true },
+    ],
+  },
+  {
+    title: "Kaimon",
+    status: "2× track winner, DiamondHacks",
+    venue: "Hackathon",
+    year: "2026",
+    blurb:
+      "E-commerce intelligence pipeline pairing Twelve Labs video detection with 9 parallel Fetch.ai uAgents to autonomously search, rank, and buy products on Amazon from a single video clip.",
+    links: [
+      { label: "project", href: "/projects/kaimon" },
+      { label: "github", href: "https://github.com/aidanchen00/kaimon", external: true },
+    ],
+  },
+  {
+    title: "Prana",
+    status: "LA Hacks",
+    venue: "Hackathon",
+    year: "2026",
+    blurb:
+      "Voice-first, anonymous, multilingual healthcare navigator — 9 Fetch.ai uAgents take a user from symptom to care path to a real booking, with World ID verification and BrowserUse automation.",
+    links: [
+      { label: "project", href: "/projects/prana" },
+      { label: "devpost", href: "https://devpost.com/software/prana-29zosj", external: true },
+    ],
+  },
+  {
+    title: "Nomad",
+    status: "2× track winner, SBHacks",
+    venue: "Hackathon",
+    year: "2026",
+    blurb:
+      "Real-time, voice-first travel planner using LiveKit Agents, Deepgram streaming speech, and a FastAPI MCP server exposing Yelp/TripAdvisor/Hotels tools, with a live Mapbox map and Solana payments.",
+    links: [
+      { label: "project", href: "/projects/nomad" },
+      { label: "github", href: "https://github.com/aidanchen00/nomad", external: true },
+    ],
+  },
+];
+
+// ----- Research (bibliography format) -----
+const research = [
+  {
+    title: "Solving the Capacitated Vehicle Routing Problem via Reinforcement Learning",
+    venue: "Optym",
+    year: "2024",
+    blurb:
+      "Value- and policy-based RL solvers (Deep-Q, REINFORCE, Pseudo Actor-Critic, ensembling) for CVRP that beat greedy baselines and land within 7.9% of an attention-based SOTA — without attention or graph embeddings.",
+    links: [
+      { label: "research", href: "/research/cvrp-reinforcement-learning" },
+      { label: "poster", href: "/research/cvrp-poster.pdf", external: true },
+      { label: "github", href: "https://github.com/aidanchen00/CVRP_RL", external: true },
+    ],
+  },
+  {
+    title: "Synthetic Time-Series Generation for Root-Cause Anomaly Detection",
+    venue: "CMU DATA Lab",
+    year: "2026",
+    blurb:
+      "A causally-structured synthetic data generator (DAG topology, chaotic ODEs, DAG-propagated anomaly injection) and a factored anomaly transformer, built toward foundation-model pretraining for anomaly localization.",
+    links: [
+      { label: "research", href: "/research/anomaly-detection-time-series" },
+      { label: "github", href: "https://github.com/aidanchen00/data_synthetic_generation", external: true },
+    ],
+  },
+  {
+    title: "Multi-Agent Four-Part Harmonization of SATB Hymns",
+    venue: "HMC MIR Lab",
+    year: "2025",
+    blurb:
+      "A hub-and-spoke multi-agent pipeline (GPT-4o, Claude Sonnet 4.6) that harmonizes four-part SATB hymns from a melody through async iterative refinement, with the goal of generalizing beyond Bach.",
+    links: [
+      { label: "research", href: "/research/multi-agent-harmonization" },
+    ],
+  },
+];
+
+// ----- Awards (flat, event name emphasized) -----
+const awards = [
+  { event: "Claremont Accelerathon", placement: "1st place overall" },
+  { event: "DiamondHacks", placement: "2× track winner (Fetch.ai, Twelve Labs)" },
+  { event: "SBHacks", placement: "2× track winner (Solana, Deepgram)" },
+  { event: "B.E.L.L.E Minimax Hackathon", placement: "Winner" },
+  { event: "Weave Hacks", placement: "Finalist (Top 6)" },
+  { event: "Jane Street Estimathon", placement: "1st place" },
+  { event: "HMC × Citadel Trading Competition", placement: "3rd place" },
+  { event: "SCPT × HRT Trading Competition", placement: "3rd place" },
+  { event: "HMC × Citadel Poker Tournament", placement: "4th place" },
+  { event: "International Logic Olympiad", placement: "Silver Scholar" },
+];
+---
+
+<Base
+  title="Aidan Chen"
+  description="Aidan Chen. Harvey Mudd undergrad in CS and Math, software engineer and AI researcher. Amazon SDE intern, building Spectra. Anomaly detection, transformers, LLMs, AI safety."
+  maxWidth="3xl"
+>
+  <article class="academic pb-20 pt-10">
+    <!-- ================== HEADER ================== -->
+    <header class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-[7.5rem_1fr]">
+      <!-- Portrait: /public/profile.jpg if present, else AC placeholder -->
+      <div
+        class="relative overflow-hidden rounded-sm bg-neutral-100 ring-1 ring-neutral-200 dark:bg-neutral-900 dark:ring-neutral-800"
+        style="width: 7.5rem; height: 7.5rem;"
+      >
+        <span
+          class="absolute inset-0 flex items-center justify-center font-sans text-3xl font-medium text-neutral-400 dark:text-neutral-600"
+          aria-hidden="true"
+        >
+          AC
+        </span>
+        <img
+          src="/profile.jpg"
+          alt="Aidan Chen"
+          class="relative h-full w-full object-cover"
+          onerror="this.remove()"
+        />
+      </div>
+
+      <div>
+        <h1 class="font-sans text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
+          Aidan Chen
+        </h1>
+        <p class="mt-4 max-w-prose text-neutral-800 dark:text-neutral-200">
+          I'm an undergraduate at Harvey Mudd College studying Computer Science
+          and Mathematics. I'm a software engineer and AI researcher — currently
+          a Software Development Engineer Intern at Amazon and building
+          <strong>Spectra</strong>, a scientific AI startup. My interests span
+          AI and AI safety, transformers, anomaly detection, LLMs, and
+          distillation.
+        </p>
+        <p class="mt-3 font-sans text-sm text-neutral-700 dark:text-neutral-300">
+          <a href="mailto:aidanchen00@hotmail.com">aidanchen00@hotmail.com</a>
+          &nbsp;·&nbsp;
+          <a href="https://github.com/aidanchen00" target="_blank" rel="noopener">github</a>
+          &nbsp;·&nbsp;
+          <a href="https://www.linkedin.com/in/aidan-chen-49b637284/" target="_blank" rel="noopener">linkedin</a>
+        </p>
+      </div>
+    </header>
+
+    <!-- ================== NEWS ================== -->
+    <section class="mt-14">
+      <h2 class="border-b border-neutral-300 pb-1 font-sans text-base font-semibold uppercase tracking-wider text-neutral-900 dark:border-neutral-700 dark:text-neutral-100">
+        News
+      </h2>
+      <ul class="mt-4 space-y-2.5">
+        {
+          news.map((n) => (
+            <li class="grid grid-cols-[6rem_1fr] gap-x-4 text-neutral-800 dark:text-neutral-200">
+              <span class="pt-0.5 font-sans text-sm text-neutral-500 dark:text-neutral-400">
+                {n.date}
+              </span>
+              <span set:html={n.text} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- ================== EXPERIENCE ================== -->
+    <section class="mt-14">
+      <h2 class="border-b border-neutral-300 pb-1 font-sans text-base font-semibold uppercase tracking-wider text-neutral-900 dark:border-neutral-700 dark:text-neutral-100">
+        Experience
+      </h2>
+      <ul class="mt-5 space-y-6">
+        {
+          experience.map((exp) => (
+            <li class="items-baseline gap-x-4">
+              <div>
+                <p class="text-neutral-900 dark:text-neutral-100">
+                  <span class="font-semibold">{exp.role}</span>,{" "}
+                  {exp.url ? (
+                    <a href={exp.url} target="_blank" rel="noopener" class="italic">
+                      {exp.company}
+                    </a>
+                  ) : (
+                    <span class="italic">{exp.company}</span>
+                  )}
+                  .
+                </p>
+                <p
+                  class="mt-1 max-w-prose text-neutral-700 dark:text-neutral-300"
+                  set:html={exp.blurb}
+                />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- ================== PROJECTS ================== -->
+    <section class="mt-14">
+      <h2 class="border-b border-neutral-300 pb-1 font-sans text-base font-semibold uppercase tracking-wider text-neutral-900 dark:border-neutral-700 dark:text-neutral-100">
+        Projects
+      </h2>
+      <ol class="mt-5 space-y-5">
+        {
+          projects.map((p, i) => (
+            <li class="grid grid-cols-[1.5rem_1fr] gap-x-2">
+              <span class="pt-0.5 font-sans text-sm text-neutral-400 dark:text-neutral-600">
+                [{i + 1}]
+              </span>
+              <div>
+                <p class="text-neutral-900 dark:text-neutral-100">
+                  <span class="font-semibold">{p.title}</span>
+                  {p.status && (
+                    <span class="text-neutral-500 dark:text-neutral-400">
+                      {" "}({p.status})
+                    </span>
+                  )}
+                  . <span class="italic text-neutral-700 dark:text-neutral-300">{p.venue}</span>
+                  , {p.year}.
+                </p>
+                <p class="mt-1 max-w-prose text-neutral-700 dark:text-neutral-300">
+                  {p.blurb}
+                </p>
+                {p.links.length > 0 && (
+                  <p class="mt-1.5 font-sans text-sm">
+                    {p.links.map((l, j) => (
+                      <>
+                        {j > 0 && (
+                          <span class="text-neutral-400 dark:text-neutral-600">
+                            {" "}·{" "}
+                          </span>
+                        )}
+                        <a
+                          href={l.href}
+                          target={l.external ? "_blank" : undefined}
+                          rel={l.external ? "noopener" : undefined}
+                        >
+                          [{l.label}]
+                        </a>
+                      </>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- ================== RESEARCH ================== -->
+    <section class="mt-14">
+      <h2 class="border-b border-neutral-300 pb-1 font-sans text-base font-semibold uppercase tracking-wider text-neutral-900 dark:border-neutral-700 dark:text-neutral-100">
+        Research
+      </h2>
+      <ol class="mt-5 space-y-5">
+        {
+          research.map((r, i) => (
+            <li class="grid grid-cols-[1.5rem_1fr] gap-x-2">
+              <span class="pt-0.5 font-sans text-sm text-neutral-400 dark:text-neutral-600">
+                [{i + 1}]
+              </span>
+              <div>
+                <p class="text-neutral-900 dark:text-neutral-100">
+                  <span class="font-semibold">{r.title}</span>.{" "}
+                  <span class="italic text-neutral-700 dark:text-neutral-300">{r.venue}</span>
+                  , {r.year}.
+                </p>
+                <p class="mt-1 max-w-prose text-neutral-700 dark:text-neutral-300">
+                  {r.blurb}
+                </p>
+                <p class="mt-1.5 font-sans text-sm">
+                  {r.links.map((l, j) => (
+                    <>
+                      {j > 0 && (
+                        <span class="text-neutral-400 dark:text-neutral-600">
+                          {" "}·{" "}
+                        </span>
+                      )}
+                      <a
+                        href={l.href}
+                        target={l.external ? "_blank" : undefined}
+                        rel={l.external ? "noopener" : undefined}
+                      >
+                        [{l.label}]
+                      </a>
+                    </>
+                  ))}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- ================== AWARDS ================== -->
+    <section class="mt-14">
+      <h2 class="border-b border-neutral-300 pb-1 font-sans text-base font-semibold uppercase tracking-wider text-neutral-900 dark:border-neutral-700 dark:text-neutral-100">
+        Awards
+      </h2>
+      <p class="mt-3 text-sm text-neutral-700 dark:text-neutral-300">
+        Hackathon wins across the Fetch.ai, Twelve Labs, Solana, Deepgram, and
+        Minimax tracks, plus quant, math, and logic competitions.
+      </p>
+      <ul class="mt-5 space-y-1.5">
+        {
+          awards.map((a) => (
+            <li class="text-neutral-700 dark:text-neutral-300">
+              <strong class="font-semibold text-neutral-900 dark:text-neutral-50">
+                {a.event}.
+              </strong>{" "}
+              {a.placement}.
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- ================== MISC ================== -->
+    <section class="mt-14">
+      <h2 class="border-b border-neutral-300 pb-1 font-sans text-base font-semibold uppercase tracking-wider text-neutral-900 dark:border-neutral-700 dark:text-neutral-100">
+        Miscellaneous
+      </h2>
+      <p class="mt-4 max-w-prose text-neutral-800 dark:text-neutral-200">
+        Division III varsity football, poker, and a quantitative researcher with
+        the Student Quantitative Fund. I lead teams at Code the Change and the
+        Applied Math Club. Off the clock I'm usually thinking about markets,
+        anomaly detection, or the next thing to ship in 36 hours.
+      </p>
+    </section>
+  </article>
+</Base>

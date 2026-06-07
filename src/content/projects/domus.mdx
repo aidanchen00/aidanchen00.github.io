@@ -1,0 +1,28 @@
+---
+title: "Domus"
+description: "An AI real-estate platform with a voice agent that builds a live 3D knowledge graph of clients and their preferences. 1st overall at Claremont Accelerathon."
+tags: ["voice-ai", "knowledge-graph", "nextjs", "three.js"]
+date: 2026-04-01
+repo: "https://github.com/aidanchen00/domus"
+featured: true
+status: "active"
+---
+
+An AI real-estate platform that listens to a client conversation and turns it
+into a living, explorable model of what that client actually wants. **Won 1st
+overall at Claremont Accelerathon.**
+
+## Build
+
+- **Voice agent** — a LiveKit-based agent (Gemini) streams call transcripts in
+  real time into a SQLite-backed **knowledge graph**, extracting clients, their
+  preferences, and the relationships between them as the conversation happens.
+- **3D visualization** — the knowledge graph renders as a Three.js
+  force-directed graph so an agent can literally see a client's priorities take
+  shape.
+- **Property dashboard** — a Mapbox GL property explorer with **OdysseyML-
+  generated neighborhood video walkthroughs**.
+- **Natural-language-to-3D** scene generation, all served from a unified Next.js
+  backend.
+
+Stack: Next.js, React, Three.js, LiveKit, SQLite, Mapbox GL, Gemini, OdysseyML.

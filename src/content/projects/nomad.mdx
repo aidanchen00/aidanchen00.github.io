@@ -1,0 +1,25 @@
+---
+title: "Nomad"
+description: "A real-time, voice-first travel planner with a live map that updates as you talk. 2x track winner at SBHacks."
+tags: ["voice-ai", "agents", "mcp", "nextjs"]
+date: 2026-01-15
+repo: "https://github.com/aidanchen00/nomad"
+featured: true
+status: "active"
+---
+
+Plan a trip by talking. Nomad listens, reasons over real travel data, and
+updates a live map as the conversation unfolds. **The only team to win two
+tracks (Solana and Deepgram) out of 400+ competitors at SBHacks.**
+
+## Build
+
+- **Voice-first planning** — LiveKit Agents with Deepgram streaming speech and
+  GPT-4o tool calling drive a fully conversational planning loop.
+- **MCP server** — a FastAPI MCP server exposes Yelp, TripAdvisor, and Hotels as
+  tools the agent can call.
+- **Live map sync** — Mapbox GL updates over LiveKit data channels in real time
+  as recommendations come in.
+- **Payments** — Solana devnet payments to close the loop on bookings.
+
+Stack: Python, FastAPI, Next.js, React, LiveKit, Deepgram, Mapbox GL, Solana.

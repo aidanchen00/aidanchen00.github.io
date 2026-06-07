@@ -1,0 +1,36 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  maxWidth?: "2xl" | "3xl" | "4xl" | "5xl";
+}
+
+const { title, description, maxWidth = "2xl" } = Astro.props;
+
+const widthMap = {
+  "2xl": "max-w-2xl",
+  "3xl": "max-w-3xl",
+  "4xl": "max-w-4xl",
+  "5xl": "max-w-5xl",
+};
+const widthClass = widthMap[maxWidth];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} />
+  </head>
+  <body>
+    <Header maxWidth={maxWidth} />
+    <main class={`mx-auto ${widthClass} px-6`}>
+      <slot />
+    </main>
+    <Footer maxWidth={maxWidth} />
+  </body>
+</html>

@@ -1,0 +1,24 @@
+---
+title: "Kaimon"
+description: "An e-commerce intelligence pipeline that watches a video clip and autonomously searches, ranks, and buys products with 9 parallel agents. 2x track winner at DiamondHacks."
+tags: ["multi-agent", "computer-vision", "fetch.ai", "python"]
+date: 2026-04-02
+repo: "https://github.com/aidanchen00/kaimon"
+featured: true
+status: "active"
+---
+
+Point Kaimon at a single video clip and it figures out what's in it, then goes
+and buys it. **The only team to win two tracks (Fetch.ai and Twelve Labs) out
+of 350+ competitors at DiamondHacks.**
+
+## Build
+
+- **Vision-to-purchase pipeline** — Twelve Labs video object detection
+  identifies products in a user-uploaded clip, then **9 parallel Fetch.ai
+  uAgents** autonomously search, rank, and purchase the matching products on
+  Amazon.
+- **Supply-chain dashboard** — a React + Globe.gl interface with live
+  agent-session and cart-state tracking, so you can watch the agents work.
+
+Stack: Python, FastAPI, React, Fetch.ai uAgents, Twelve Labs, Globe.gl, Stripe.

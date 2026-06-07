@@ -1,0 +1,47 @@
+---
+title: "Multi-Agent Four-Part Harmonization of SATB Hymns"
+description: "A hub-and-spoke multi-agent pipeline that harmonizes four-part SATB hymns from a melody, with the goal of generalizing beyond Bach-specific settings."
+tags: ["multi-agent", "llm", "music", "research"]
+date: 2025-12-01
+venue: "HMC Music Information Retrieval Lab"
+role: "Undergraduate AI Researcher"
+status: "ongoing"
+featured: false
+---
+
+Can a multi-agent system reliably harmonize a four-part SATB hymn from just a
+melody? Classical approaches overfit to Bach chorales; the long-term goal of
+this project is a controllable, generalizable harmonization pipeline that works
+beyond that narrow setting.
+
+## Pipeline
+
+A **hub-and-spoke multi-agent system** built in Python on the Microsoft Agent
+Framework, coordinating three roles through an async iterative refinement loop:
+
+- an **Orchestrator** that routes work and decisions,
+- a **Harmonizer** that proposes four-part realizations, and
+- a **Theory critic** that evaluates voice leading, range, and harmonic
+  coherence.
+
+The Harmonizer and critic run on **GPT-4o and Claude Sonnet 4.6**, exchanging
+**Pydantic-typed message schemas** with explicit decision routing so each
+iteration is logged as a typed object (harmonization, critique, decision,
+approval).
+
+## Symbolic music tooling
+
+- ABC-notation preprocessing via `music21` (corpus loading, two-voice template
+  construction, lyric stripping).
+- Audio sonification through `abc2midi` and FluidSynth with General MIDI
+  SoundFonts, so each refinement round can be heard, not just scored.
+
+## Experiments
+
+Prompt-engineering ablations on Bach chorales: improved role prompts,
+temperature sweeps, best-of-*n* sampling, chain-of-thought reasoning, and
+RAG-style in-context injection of music theory into the critic. Quality is
+evaluated across iteration rounds by logging typed `Iteration` objects and
+sonifying the outputs to compare refinement quality.
+
+This is active, ongoing research.
