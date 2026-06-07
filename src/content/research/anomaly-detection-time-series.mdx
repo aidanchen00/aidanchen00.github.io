@@ -14,37 +14,69 @@ Real-world systems fail in causally structured ways: a root-cause anomaly in one
 component propagates to its downstream dependents, and the hard problem isn't
 just *detecting* that something is wrong but *localizing* the root cause among
 all the affected signals. There isn't much labeled data for this, so this
-project builds a synthetic generator with the long-term goal of producing
-diverse, causally structured pretraining data for anomaly localization.
+project builds a synthetic generator (`flex_gen`) with the long-term goal of
+producing diverse, causally structured pretraining data for anomaly
+localization.
 
-## Synthetic data generator
+## The generator
 
-The generator is modular across three independent axes:
+Every node in the system follows one equation:
 
-- **Causal graph structure** — arbitrary DAG topologies over the variables.
-- **Base dynamics** — composite or chaotic ODEs driving each node.
-- **Node interaction functions** — structural equations governing how parents
-  influence children.
+```
+x_i(t) = base_i(t) + f_i(Pa_i(t))
+```
 
-On top of this, **DAG-propagated anomaly injection** supports 13 anomaly kinds
-(9 GutenTAG-style + 4 novel causal ones) and emits per-timestep labels that
-distinguish **root-cause** nodes from the **downstream descendant** nodes they
-affect — exactly the distinction a localization model needs to learn.
+a node's own base dynamics plus a structural function of its parents in a
+causal DAG. The generator factors this into **three orthogonal axes**, each with
+multiple implementations that compose freely:
 
-## Factored anomaly transformer
+- **DAG topology** — `layered` or `powerlaw` graph structure.
+- **Base series** — `composite` (seasonal + trend + variance) or `chaotic`
+  (3-D `dysts` ODE attractors like Lorenz, propagated per-coordinate).
+- **Structural equation** — `weighted_sum` or `flow` mixing of parents into
+  children.
 
-As a proof of concept ahead of large foundation-model pretraining, I built and
-benchmarked a **factored multivariate anomaly transformer** that splits
-attention into temporal and cross-node components, trained with a novel
-**anomaly-severity-weighted cross-entropy loss**. It reached a combined **F1 of
-0.84** classifying clean vs. root-cause vs. descendant amplitude anomalies.
+On top of this, **DAG-propagated anomaly injection** supports **13 anomaly
+kinds** across pointwise (amplitude, mean, platform, trend, variance, …),
+composite-aware (frequency, pattern shift), and causal families
+(child-as-cause, structural intervention, noise inflation). Injection happens at
+the right stage of the pipeline — pointwise kinds before the structural pass,
+causal kinds after — and the DAG then propagates the perturbation to
+descendants. The output carries per-timestep `(T, N)` labels using the
+convention **0 = normal, 1 = root-cause, 2 = descendant**, which is exactly the
+distinction a localization model needs to learn.
+
+A six-stream `SeedSequence` RNG architecture keeps each pipeline step
+independent, so a `generate_twin()` call yields clean/anomalous pairs that are
+bit-identical outside the anomaly window — clean supervision for
+clean-vs-anomaly comparisons.
+
+## The factored anomaly transformer
+
+As a proof of concept ahead of large foundation-model pretraining, I built a
+**`MultivariateAnomalyTransformer`** that factors attention into two stages
+instead of flattening all `N×W` tokens into one sequence:
+
+1. a **temporal encoder** that attends within each node's time window, then
+2. a **cross-node encoder** that attends across nodes at each timestep.
+
+The split mirrors the two questions the model has to answer — *"does this series
+look anomalous?"* (temporal) and *"which node is the cause vs. a downstream
+effect?"* (cross-node) — and cuts attention cost from `O((N·W)²)` to
+`O(N·W² + W·N²)`, roughly **5× cheaper**. Trained with a severity-weighted
+cross-entropy loss to counter heavy class imbalance, it reached a combined
+**F1 of 0.84** on classifying clean vs. root-cause vs. descendant amplitude
+anomalies.
 
 ## Validation & tooling
 
 - A **Moirai-MoE embedding and evaluation pipeline** (PyTorch, UMAP, pandas) to
-  verify that generated data is genuinely diverse rather than collapsing onto a
+  verify the generated data is genuinely diverse rather than collapsing onto a
   few modes.
-- **100+ pytest** unit and integration tests plus a Jupyter recipe gallery, so
-  the framework stays trustworthy as it grows toward pretraining scale.
+- A **recipe gallery** enumerating all 8 axis combinations × seeds × clean/anom
+  (48 reference datasets) with an atomic pickle cache.
+- **100+ pytest** unit and integration tests covering DAG, base, structural,
+  anomaly, and RNG-isolation invariants, so the framework stays trustworthy as
+  it scales toward pretraining.
 
 This is active, ongoing research.

@@ -1,6 +1,6 @@
 ---
-title: "Multi-Agent Four-Part Harmonization of SATB Hymns"
-description: "A hub-and-spoke multi-agent pipeline that harmonizes four-part SATB hymns from a melody, with the goal of generalizing beyond Bach-specific settings."
+title: "Multi-Agent Harmonization of Bach Chorale Melodies"
+description: "A 3-agent hub-and-spoke pipeline that harmonizes a Bach melody through iterative music-theory critique, with a full quantitative metrics suite and prompt-ablation variants."
 tags: ["multi-agent", "llm", "music", "research"]
 date: 2025-12-01
 venue: "HMC Music Information Retrieval Lab"
@@ -9,39 +9,61 @@ status: "ongoing"
 featured: false
 ---
 
-Can a multi-agent system reliably harmonize a four-part SATB hymn from just a
-melody? Classical approaches overfit to Bach chorales; the long-term goal of
-this project is a controllable, generalizable harmonization pipeline that works
-beyond that narrow setting.
+Can a multi-agent system reliably harmonize a chorale from just its melody?
+Classical approaches overfit to Bach; the long-term goal of this project is a
+controllable, generalizable harmonization pipeline that produces independent
+four-part SATB voices, not just chords under a tune.
 
 ## Pipeline
 
-A **hub-and-spoke multi-agent system** built in Python on the Microsoft Agent
-Framework, coordinating three roles through an async iterative refinement loop:
+A **hub-and-spoke multi-agent system** built on the **Microsoft Agent
+Framework**, coordinating three roles through an async iterative refinement
+loop:
 
-- an **Orchestrator** that routes work and decisions,
-- a **Harmonizer** that proposes four-part realizations, and
-- a **Theory critic** that evaluates voice leading, range, and harmonic
-  coherence.
+- an **Orchestrator** (GPT-4o) that routes work, reads critiques, and decides
+  APPROVE vs. REVISE,
+- a **Harmonizer** (GPT-4o) that generates ABC-notation chords under the
+  soprano line, and
+- a **Theory critic** (Claude) that evaluates the result against music-theory
+  knowledge injected in-context.
 
-The Harmonizer and critic run on **GPT-4o and Claude Sonnet 4.6**, exchanging
-**Pydantic-typed message schemas** with explicit decision routing so each
-iteration is logged as a typed object (harmonization, critique, decision,
-approval).
+Given a Bach soprano melody (default: `bwv253`, mm. 1–10, A major), the loop
+produces a two-voice score and refines it over up to three rounds. Every round
+is logged as a typed object — attempt number, full harmonization, critique,
+decision, approval — so refinement quality is inspectable across iterations.
+The current output is a soprano line over block-chord stacks; moving from that
+to true independent SATB voice leading is the active research direction.
 
-## Symbolic music tooling
+## Evaluation
 
-- ABC-notation preprocessing via `music21` (corpus loading, two-voice template
-  construction, lyric stripping).
-- Audio sonification through `abc2midi` and FluidSynth with General MIDI
-  SoundFonts, so each refinement round can be heard, not just scored.
+Rather than eyeballing outputs, I built a **quantitative harmonization metrics
+suite** that scores every iteration across three families:
 
-## Experiments
+- **Rule violations** — doubled / unresolved leading tones, parallel
+  fifths and octaves (via a positional pseudo-voice heuristic over block
+  chords).
+- **Melody–chord fit** — a simplified Yeh-2021 family: chord-tone /
+  non-chord-tone ratio, pitch consonance, and melody–chord tonal distance.
+- **Harmonic structure** — cadence detection from the source chorale's fermata
+  positions, diatonic coverage, and Roman-numeral bigram typicality.
 
-Prompt-engineering ablations on Bach chorales: improved role prompts,
-temperature sweeps, best-of-*n* sampling, chain-of-thought reasoning, and
-RAG-style in-context injection of music theory into the critic. Quality is
-evaluated across iteration rounds by logging typed `Iteration` objects and
-sonifying the outputs to compare refinement quality.
+The doc behind the suite is candid about where each metric approximates (block
+chords don't carry stable voice identity, the bigram table is hand-built rather
+than corpus-learned) — the goal is an honest sanity-check signal across
+refinement rounds, not a single headline number.
+
+## Experiments & tooling
+
+- **Prompt-engineering ablations** as four parallel variants: a `base`
+  pipeline, an `improved_prompt` with a structured rubric, a
+  `chain_of_thought` variant that reasons before emitting ABC, and a
+  `contextless_prompt` ablation that strips the music-theory context to isolate
+  its effect.
+- **RAG-style in-context injection** of Open Music Theory into the Theory
+  critic.
+- **Symbolic-music tooling**: `music21` corpus loading and SATB part
+  extraction, ABC ↔ MusicXML conversion, and audio sonification via `abc2midi`
+  and FluidSynth with General MIDI SoundFonts — so each refinement round can be
+  heard, not just scored.
 
 This is active, ongoing research.
