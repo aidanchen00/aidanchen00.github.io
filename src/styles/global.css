@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -6,8 +7,8 @@
 @theme {
   --font-serif: "Charter", "Bitstream Charter", "Sitka Text", "Iowan Old Style",
     Cambria, Georgia, "Times New Roman", serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, "Cascadia Code", "Source Code Pro",
     monospace;
   --color-link: #0f766e;
@@ -22,7 +23,7 @@ html {
 }
 
 body {
-  @apply bg-white text-neutral-900 antialiased;
+  @apply bg-stone-50 text-neutral-900 antialiased;
   font-family: var(--font-serif);
   font-size: 17px;
   line-height: 1.55;
@@ -30,7 +31,7 @@ body {
 }
 
 .dark body {
-  @apply bg-neutral-950 text-neutral-100;
+  @apply bg-stone-950 text-neutral-100;
 }
 
 /* Academic link style: classic blue, underlined */
